@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Convolution Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Image Convolution Demo</h1>
+      <form id="upload-form">
+        <input type="file" name="image" id="image-input" accept="image/*" required />
+        <button type="submit">Upload</button>
+      </form>
+
+      <div id="controls" class="controls hidden">
+        <div class="row">
+          <label for="kernel-size">Kernel Size:</label>
+          <select id="kernel-size">
+            <option value="3" selected>3×3</option>
+            <option value="5">5×5</option>
+          </select>
+
+          <label for="preset">Preset:</label>
+          <select id="preset">
+            <option value="custom" selected>Custom</option>
+            <option value="blur">Blur</option>
+            <option value="sharpen">Sharpen</option>
+            <option value="edge">Edge Detect</option>
+            <option value="emboss">Emboss</option>
+          </select>
+
+          <label><input type="checkbox" id="normalize" checked /> Normalize</label>
+          <label><input type="checkbox" id="grayscale" /> Grayscale</label>
+          <button id="apply">Apply</button>
+        </div>
+
+        <div id="kernel-grid" class="kernel-grid"></div>
+      </div>
+
+      <div class="preview hidden" id="preview">
+        <div>
+          <h3>Original</h3>
+          <img id="original" alt="Original" />
+        </div>
+        <div>
+          <h3>Convolved</h3>
+          <img id="result" alt="Result" />
+        </div>
+      </div>
+
+      <footer>
+        <small>Built with Flask, NumPy, Pillow. Kernels run server-side.</small>
+      </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
